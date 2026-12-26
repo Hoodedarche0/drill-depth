@@ -1,23 +1,27 @@
+<img src="assets/logo.png" width="128" alt="Drill Depth logo: a drill boring into the ground beside a depth scale">
+
 # Drill Depth
 
 Shows how deep the hole is while you drill in [Dirt Town](https://store.steampowered.com/app/5275590/Dirt_Town/): `drilling 0.84 m`, counting up to `drilling 1.50 m`. The game used to show this, until the December 10 2026 update.
 
-> **Early test build.** The mod passes automated checks against the real game file. It has not been confirmed in a running game yet.
+> **Works in the game.** Confirmed on December 25 2026, on the game build below.
 
 | | |
 | --- | --- |
 | Game build | `8bc760ee0dcf` (public, December 20 2026, Steam 27535554) |
 | Windows | 10 or 11, 64-bit |
-| Needs | Mod Loader 0.7.0 or newer |
+| Needs | [Backhoe](https://github.com/Hoodedarche0/Backhoe), a free mod loader |
 | Who installs it | Only the people who want to see it. It works in co-op, and nobody else needs it |
 
 ## Install
 
-1. Install Mod Loader 0.7.0 or newer with `ModLoaderSetup.exe`.
-2. Unzip `drill-depth.zip` into the game's `mods` folder. You should end up with `mods\drill-depth\drill-depth.dll`.
-3. Start the game. `mods\mod-loader.log` should say `drill-depth 0.1.0: active`.
+1. Install [Backhoe](https://github.com/Hoodedarche0/Backhoe/releases/latest) 0.10 or newer.
+2. Download [`drill-depth.zip`](https://github.com/Hoodedarche0/drill-depth/releases/latest). Do not unzip it.
+3. Close the game, open Backhoe, and drop the zip on the window.
 
-The depth shows where the game puts its other hints for the tool in your hand. The old black DRILL panel at the bottom left is not brought back.
+By hand instead: unzip it into the game's `mods` folder, so you get `mods\drill-depth\drill-depth.dll`.
+
+The depth shows at the bottom of the screen, just above the tool belt, where the game puts its other hints for the tool in your hand. The old black DRILL panel at the bottom left is not brought back.
 
 **Remove it:** delete the `mods\drill-depth` folder.
 
@@ -34,7 +38,7 @@ winget install LLVM.LLVM
 python build.py
 ```
 
-The result is `dist\drill-depth.zip`. To check it against your own copy of the game on Linux or WSL, run `tests/run.sh /path/to/dirttown.exe`. How it works is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md). The `sdk` folder is a copy of the one in Mod Loader.
+The result is `dist\drill-depth.zip`. To check it against your own copy of the game on Linux or WSL, run `tests/run.sh /path/to/dirttown.exe`. How it works is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md). The `sdk` folder is a copy of the one in Backhoe.
 
 ## Licence
 

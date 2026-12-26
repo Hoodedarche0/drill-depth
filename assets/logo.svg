@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<title>Drill Depth</title>
+<defs><clipPath id="c"><rect x="4" y="4" width="248" height="248" rx="52"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="256" height="256" fill="#1b6e3c"/>
+<path d="M0 104 L60 78 L120 98 L190 70 L256 100 V256 H0 Z" fill="#165a31"/>
+<path d="M0 118 H256 V256 H0 Z" fill="#8a4826"/><path d="M0 166 L70 158 L140 168 L256 160 V256 H0 Z" fill="#6d3820"/><path d="M0 214 L90 222 L180 212 L256 220 V256 H0 Z" fill="#55291a"/>
+<path d="M0 112 H256 V122 H0 Z" fill="#7fb84c"/>
+<path d="M26 150 L42 144 L50 154 L38 164 Z M214 206 L230 200 L236 212 L222 218 Z M30 212 L44 206 L54 216 L40 224 Z" fill="#b56a42"/>
+<rect x="76" y="112" width="44" height="104" fill="#2f1710"/><path d="M76 216 H120 L98 236 Z" fill="#2f1710"/>
+<rect x="86" y="96" width="24" height="110" fill="#c3ccce"/><path d="M86 122 L110 113 V121 L86 130 Z" fill="#8d989c"/><path d="M86 139 L110 130 V138 L86 147 Z" fill="#8d989c"/><path d="M86 156 L110 147 V155 L86 164 Z" fill="#8d989c"/><path d="M86 173 L110 164 V172 L86 181 Z" fill="#8d989c"/><path d="M86 190 L110 181 V189 L86 198 Z" fill="#8d989c"/><path d="M84 206 H112 L98 226 Z" fill="#e6ebec"/><path d="M98 206 H112 L98 226 Z" fill="#9aa5a9"/>
+<rect x="38" y="30" width="120" height="14" rx="7" fill="#33302d"/><rect x="38" y="28" width="26" height="18" rx="7" fill="#57514c"/><rect x="132" y="28" width="26" height="18" rx="7" fill="#57514c"/>
+<path d="M66 40 H130 L126 88 H70 Z" fill="#f7a917"/><path d="M66 40 H86 L87 88 H70 Z" fill="#ffcb5c"/><path d="M114 40 H130 L126 88 H112 Z" fill="#c47a08"/>
+<rect x="82" y="54" width="32" height="5" rx="2" fill="#7c5206"/><rect x="82" y="64" width="32" height="5" rx="2" fill="#7c5206"/>
+<rect x="78" y="86" width="40" height="16" rx="4" fill="#33302d"/>
+<rect x="180" y="112" width="7" height="112" rx="3" fill="#fff1cf"/><rect x="158" y="120" width="24" height="5" rx="1.500" fill="#fff1cf"/><rect x="166" y="134" width="16" height="5" rx="1.500" fill="#fff1cf"/><rect x="158" y="148" width="24" height="5" rx="1.500" fill="#fff1cf"/><rect x="166" y="162" width="16" height="5" rx="1.500" fill="#fff1cf"/><rect x="158" y="176" width="24" height="5" rx="1.500" fill="#fff1cf"/><rect x="166" y="190" width="16" height="5" rx="1.500" fill="#fff1cf"/><rect x="158" y="204" width="24" height="5" rx="1.500" fill="#fff1cf"/><rect x="166" y="218" width="16" height="5" rx="1.500" fill="#fff1cf"/>
+<path d="M150 206 L132 196 V216 Z" fill="#ffd23d"/>
+</g></svg>
