@@ -8,7 +8,7 @@ Shows how deep the hole is while you drill in [Dirt Town](https://store.steampow
 
 | | |
 | --- | --- |
-| Game build | `8bc760ee0dcf` (public, December 20 2026, Steam 27535554) |
+| Game build | `8bc760ee0dcf` (public, December 20 2026) and `d92831bb5c11` (staging5, December 26 2026) |
 | Windows | 10 or 11, 64-bit |
 | Needs | [Backhoe](https://github.com/Hoodedarche0/Backhoe), a free mod manager |
 | Who installs it | Only the people who want to see it. It works in co-op, and nobody else needs it |
