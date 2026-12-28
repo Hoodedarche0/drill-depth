@@ -18,3 +18,7 @@ The game's function returns an empty caption in phases 1 to 3. The mod takes ove
 ## After a game update
 
 The game's own debug text is the way back in: find `drill phase %s t %.3f`. The code just above it loads the phase and the progress. The text `drill in hand` leads to the caption function.
+
+## Build `d92831bb5c11` (staging5, December 26 2026)
+
+The caption call is at `0x11610c5`. The drill's own state moved out of the site into a record, at site+`0xae0`: phase at +`0x20`, progress at +`0x2c4`. The tool is at site+`0x820`, and the greatest depth at site+`0xe0e8`.

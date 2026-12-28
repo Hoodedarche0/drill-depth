@@ -7,7 +7,22 @@
 #include "../sdk/mod_loader.h"
 
 static const char kMod[] = "drill-depth";
-static const char kBuild[] = "8bc760ee0dcf";   // public, December 20 2026 (Steam 27535554)
+
+// Where things are in each version of the game this mod knows. Offsets are in the site, or in the
+// drill's own record if the site keeps a pointer to one.
+struct Build {
+    const char* id;
+    uint32_t call, caption;             // the call that asks for the caption, and the function it calls
+    uint32_t tool, deepest, record;     // record: 0 if the next two are in the site itself
+    uint32_t phase, done;
+};
+static const Build kBuilds[] = {
+    // public, December 20 2026 (Steam 27535554)
+    { "8bc760ee0dcf", 0x128b5e8, 0xd36710, 0xa88, 0x116e0, 0, 0x1b50, 0xb60 },
+    // staging5, December 26 2026 (Steam 27700264)
+    { "d92831bb5c11", 0x11610c5, 0xdb7010, 0x820, 0xe0e8, 0xae0, 0x20, 0x2c4 },
+};
+static const Build* g_build;
 
 // The game's std::string. Up to 15 characters live inside it, so no memory is ever allocated here.
 struct GameString {
@@ -44,10 +59,13 @@ static GameString* Caption(GameString* out, const uint8_t* site) {
     GameString* s = g_original(out, site);
     if (!s || s->length || s->text != s->inside) return s;    // the game has something to say itself
     enum { kDrillTool = 4, kStood = 2, kDrilling = 3 };
-    const uint8_t phase = Read<uint8_t>(site, 0x1b50);
-    if (Read<int32_t>(site, 0xa88) != kDrillTool || (phase != kStood && phase != kDrilling)) return s;
-    const float done = Read<float>(site, 0xb60);              // 0 to 1
-    const float deepest = Read<float>(site, 0x116e0);         // 1.5 m unless a mod changed it
+    const Build& b = *g_build;
+    const uint8_t* drill = b.record ? Read<const uint8_t*>(site, b.record) : site;
+    if (!drill) return s;
+    const uint8_t phase = Read<uint8_t>(drill, b.phase);
+    if (Read<int32_t>(site, b.tool) != kDrillTool || (phase != kStood && phase != kDrilling)) return s;
+    const float done = Read<float>(drill, b.done);             // 0 to 1
+    const float deepest = Read<float>(site, b.deepest);     // 1.5 m unless a mod changed it
     if (!(done >= 0.0f && done <= 1.0f && deepest > 0.0f && deepest < 99.0f)) return s;
     s->length = Write(s->inside, done * deepest);
     return s;
@@ -58,9 +76,10 @@ MOD_LOADER_EXPORT int ModLoaderInit(const ModLoaderApi* api) {
         api->Log(kMod, "This mod needs a newer Backhoe. Run the newest BackhoeSetup.exe.");
         return 0;
     }
-    if (!ModLoaderSame(api->build_id, kBuild)) {
+    for (const Build& k : kBuilds) if (ModLoaderSame(api->build_id, k.id)) g_build = &k;
+    if (!g_build) {
         api->Log(kMod, "This game build is not supported yet, so no depth is shown. Look for a mod update.");
         return 0;
     }
-    return api->HookCall(kMod, 0x128b5e8, 0xd36710, (void*)&Caption, (void**)&g_original);
+    return api->HookCall(kMod, g_build->call, g_build->caption, (void*)&Caption, (void**)&g_original);
 }
